@@ -9,6 +9,7 @@
 
     nixos = {pkgs, ...}: {
       environment.systemPackages = with pkgs; [
+        powertop
         ripgrep
         fd
         xh
