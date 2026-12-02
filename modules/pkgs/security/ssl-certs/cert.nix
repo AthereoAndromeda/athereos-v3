@@ -1,6 +1,6 @@
 {...}: {
   den.aspects.security.cert = {
-    nixos = {config, ...}: {
+    provides.to-hosts.nixos = {config, ...}: {
       sops.secrets."network-auth/dilnet/user" = {};
       sops.secrets."network-auth/dilnet/password" = {};
       sops.secrets."network-auth/eduroam/user" = {};

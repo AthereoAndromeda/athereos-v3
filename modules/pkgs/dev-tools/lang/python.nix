@@ -1,6 +1,6 @@
 {...}: {
   dev-tools.python = {
-    nixos = {pkgs, ...}: {
+    provides.to-hosts.nixos = {pkgs, ...}: {
       environment.systemPackages = [pkgs.python3];
     };
   };

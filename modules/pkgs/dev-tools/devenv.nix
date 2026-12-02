@@ -2,7 +2,7 @@
   dev-tools.devenv = {
     persist.home.data.directories = ["devenv"];
 
-    nixos = {pkgs, ...}: {
+    provides.to-hosts.nixos = {pkgs, ...}: {
       environment.systemPackages = [pkgs.devenv];
     };
 

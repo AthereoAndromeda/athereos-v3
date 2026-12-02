@@ -7,7 +7,7 @@
       pkgs.upmd
     ];
 
-    nixos = {pkgs, ...}: {
+    provides.to-hosts.nixos = {pkgs, ...}: {
       environment.systemPackages = with pkgs; [
         powertop
         ripgrep

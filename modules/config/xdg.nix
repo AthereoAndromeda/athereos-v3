@@ -32,7 +32,7 @@
         ];
       };
   in {
-    nixos = {pkgs, ...}: {
+    provides.to-hosts.nixos = {pkgs, ...}: {
       imports = [inputs.xdg-termfilepickers.nixosModules.default];
       environment.systemPackages = [(yazi-explorer pkgs)];
       environment.localBinInPath = true;

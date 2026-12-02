@@ -13,7 +13,7 @@
     };
 in {
   den.aspects.udev.probe-rs = {
-    nixos = {pkgs, ...}: {
+    provides.to-hosts.nixos = {pkgs, ...}: {
       services.udev.packages = [
         (probe-rs-rules pkgs)
       ];

@@ -18,7 +18,7 @@
 
     nixpkgs-overlays = _: [inputs.niri.overlays.niri];
 
-    nixos = {pkgs, ...}: {
+    provides.to-hosts.nixos = {pkgs, ...}: {
       imports = [inputs.niri.nixosModules.niri];
       environment.systemPackages = [pkgs.rofi pkgs.nirius pkgs.xwayland-satellite-unstable];
       environment.sessionVariables = {
@@ -32,7 +32,7 @@
       };
     };
 
-    homeManager = {
+    provides.to-users.homeManager = {
       pkgs,
       config,
       ...

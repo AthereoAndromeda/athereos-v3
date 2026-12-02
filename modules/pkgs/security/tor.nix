@@ -1,6 +1,6 @@
 {...}: {
   den.aspects.security.tor = {
-    nixos = {pkgs, ...}: {
+    provides.to-hosts.nixos = {pkgs, ...}: {
       services.tor = {
         enable = true;
         client.enable = true;

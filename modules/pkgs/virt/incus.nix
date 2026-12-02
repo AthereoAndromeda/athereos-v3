@@ -1,6 +1,6 @@
 {...}: {
   den.aspects.virtualisation = {
-    nixos = {user, ...}: {
+    provides.to-hosts.nixos = {user, ...}: {
       virtualisation.incus = {
         enable = true;
         ui.enable = true;

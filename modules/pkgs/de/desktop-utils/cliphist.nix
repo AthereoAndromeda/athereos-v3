@@ -1,8 +1,9 @@
 {...}: {
   den.aspects.desktop.cliphist = {
-    nixos = {pkgs, ...}: {
+    provides.to-hosts.nixos = {pkgs, ...}: {
       environment.systemPackages = [pkgs.wl-clipboard-rs];
     };
+
     homeManager.services.cliphist.enable = true;
   };
 }

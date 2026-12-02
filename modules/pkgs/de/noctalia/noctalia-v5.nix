@@ -8,7 +8,7 @@
     includes = [den.aspects.noctalia-greeter];
     persist.home.state.directories = ["noctalia"];
 
-    nixos = {
+    provides.to-hosts.nixos = {
       pkgs,
       config,
       inputs',

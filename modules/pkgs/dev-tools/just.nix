@@ -2,7 +2,7 @@
   dev-tools.just = den.aspects.pkgs.just;
 
   den.aspects.pkgs.just = {
-    nixos = {pkgs, ...}: {
+    provides.to-hosts.nixos = {pkgs, ...}: {
       environment.systemPackages = [pkgs.just pkgs.just-lsp];
     };
 

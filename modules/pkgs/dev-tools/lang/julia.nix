@@ -2,7 +2,7 @@
   dev-tools.julia = {
     persist.home.directories = [".julia"];
 
-    nixos = {pkgs, ...}: {
+    provides.to-hosts.nixos = {pkgs, ...}: {
       environment.systemPackages = [pkgs.julia-bin];
     };
   };

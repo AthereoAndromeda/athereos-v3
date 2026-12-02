@@ -1,9 +1,8 @@
 {...}: {
   hardware.printing = {
     persist.directories = ["/var/lib/cups"];
-    provides.to-user.user.extraGroups = ["lpadmin"];
-
-    nixos = {pkgs, ...}: {
+    provides.to-users.user.extraGroups = ["lpadmin"];
+    provides.to-hosts.nixos = {pkgs, ...}: {
       services.printing = {
         # Enable CUPS to print documents.
         enable = true;

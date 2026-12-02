@@ -8,7 +8,7 @@
     persist.home.directories = [".reticulum" ".nomadnetwork"];
     persist.home.config.directories = ["sideband"];
 
-    nixos = {pkgs, ...}: {
+    provides.to-hosts.nixos = {pkgs, ...}: {
       environment.systemPackages = with pkgs; [rns nomadnet];
 
       # AutoInterface Ports

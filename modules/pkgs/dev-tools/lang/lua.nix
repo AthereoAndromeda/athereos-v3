@@ -1,6 +1,6 @@
 {...}: {
   dev-tools.lua = {
-    nixos = {pkgs, ...}: {
+    provides.to-hosts.nixos = {pkgs, ...}: {
       environment.systemPackages = with pkgs; [
         lua
         lua-language-server

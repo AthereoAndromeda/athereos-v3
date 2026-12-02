@@ -1,6 +1,6 @@
 {...}: {
   den.aspects.desktop-utils = {
-    nixos = {pkgs, ...}: {
+    provides.to-hosts.nixos = {pkgs, ...}: {
       environment.systemPackages = with pkgs; [
         playerctl
         libnotify

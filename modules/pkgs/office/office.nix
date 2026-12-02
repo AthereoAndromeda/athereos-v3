@@ -6,8 +6,8 @@
       pkgs.onlyoffice
     ];
 
-    nixos = {pkgs, ...}: {
-      environment.systemPackages = [pkgs.papers];
+    homeManager = {pkgs, ...}: {
+      home.packages = [pkgs.papers];
     };
   };
 }

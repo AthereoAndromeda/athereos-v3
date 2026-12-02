@@ -4,7 +4,7 @@
   gaming.base = {
     user.extraGroups = ["gamemode"];
 
-    nixos = {pkgs, ...}: {
+    provides.to-hosts.nixos = {pkgs, ...}: {
       environment.systemPackages = with pkgs; [
         wineWow64Packages.full
         winetricks

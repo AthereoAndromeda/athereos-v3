@@ -1,6 +1,6 @@
 {...}: {
   dev-tools.nix = {
-    nixos = {pkgs, ...}: {
+    provides.to-hosts.nixos = {pkgs, ...}: {
       environment.systemPackages = with pkgs; [
         alejandra
         nixd

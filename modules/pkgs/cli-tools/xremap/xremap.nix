@@ -1,6 +1,6 @@
 {inputs, ...}: {
   den.aspects.xremap = {
-    nixos = {
+    provides.to-hosts.nixos = {
       pkgs,
       user,
       ...

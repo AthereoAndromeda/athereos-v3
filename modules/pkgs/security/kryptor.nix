@@ -1,6 +1,6 @@
 {...}: {
   den.aspects.security.kryptor = {
-    nixos = {pkgs, ...}: {
+    provides.to-hosts.nixos = {pkgs, ...}: {
       environment.systemPackages = [pkgs.kryptor];
     };
   };

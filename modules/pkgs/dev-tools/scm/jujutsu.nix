@@ -6,8 +6,8 @@
       programs.jujutsu = {
         enable = true;
         settings = {
-          user.name = config.gitName or "";
-          user.email = config.gitEmail or "";
+          # user.name = config.gitName or "";
+          # user.email = config.gitEmail or "";
 
           ui = {
             default-command = "log";

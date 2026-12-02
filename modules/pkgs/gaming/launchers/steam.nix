@@ -4,7 +4,7 @@
     persist.home.directories = [".steam"];
     persist.home.data.directories = ["Steam"];
 
-    nixos = {
+    provides.to-hosts.nixos = {
       pkgs,
       config,
       ...

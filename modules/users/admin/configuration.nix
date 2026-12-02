@@ -53,6 +53,6 @@
     };
 
     homeManager = import ./_homeManager.nix;
-    nixos = import ./_nixos.nix;
+    provides.to-hosts.nixos = import ./_nixos.nix;
   };
 }

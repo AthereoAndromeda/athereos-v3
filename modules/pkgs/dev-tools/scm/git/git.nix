@@ -34,10 +34,10 @@
           gpg.format = "ssh";
           user.signingKey = "/home/athereo/.ssh/github_signing.pub";
 
-          user = {
-            name = config.gitName or "";
-            email = config.gitEmail or "";
-          };
+          # user = {
+          #   name = config.gitName or "";
+          #   email = config.gitEmail or "";
+          # };
 
           alias = {
             st = "status";

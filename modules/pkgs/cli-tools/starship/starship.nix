@@ -1,10 +1,10 @@
 {lib, ...}: {
   den.aspects.pkgs.starship = {
-    nixos = {pkgs, ...}: {
+    provides.to-hosts.nixos = {pkgs, ...}: {
       environment.systemPackages = [pkgs.jj-starship];
     };
 
-    homeManager = {
+    provides.to-users.homeManager = {
       programs.starship = {
         enable = true;
         enableBashIntegration = true;

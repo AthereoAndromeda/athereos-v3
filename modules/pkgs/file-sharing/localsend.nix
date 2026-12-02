@@ -1,6 +1,6 @@
 {...}: {
   den.aspects.pkgs.localsend = {
-    nixos.programs.localsend = {
+    provides.to-hosts.nixos.programs.localsend = {
       enable = true;
       openFirewall = true;
     };

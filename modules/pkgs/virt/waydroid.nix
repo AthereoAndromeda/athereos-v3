@@ -1,6 +1,6 @@
 {...}: {
   den.aspects.pkgs.waydroid = {
-    nixos = {...}: {
+    provides.to-hosts.nixos = {...}: {
       virtualisation.waydroid = {
         enable = true;
       };
