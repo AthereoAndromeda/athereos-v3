@@ -26,6 +26,7 @@
         primary-user
       ])
       ++ (with den.aspects; [
+        vcs-athereo
         office
         xremap
         xdg-utils
@@ -81,7 +82,6 @@
 
     homeManager = import ./_homeManager.nix;
     provides.to-hosts.nixos = import ./_nixos.nix;
-
 
     persist.home.files = [".face"];
   };

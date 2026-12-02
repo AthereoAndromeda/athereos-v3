@@ -15,6 +15,7 @@
         define-user
       ])
       ++ (with den.aspects; [
+        vcs-athereo
         virtualisation
         pkgs.just
         pkgs.yazi
