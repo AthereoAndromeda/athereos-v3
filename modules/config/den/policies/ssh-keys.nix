@@ -15,5 +15,8 @@
     ])
   ];
 
-  den.schema.user.includes = [den.policies.expose-ssh-keys];
+  den.schema.user.includes = [
+    den.policies.expose-ssh-keys
+    ({ssh-keys, ...}: {user.openssh.authorizedKeys.keyFiles = ssh-keys;})
+  ];
 }
