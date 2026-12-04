@@ -6,6 +6,15 @@
   ...
 }: {
   den.hosts.x86_64-linux.athereo-nixos-ideapad = {
+    settings = {
+      kernel = {
+        type = "cachyos";
+        variant = "latest-lto-x86_64-v3";
+      };
+
+      impermanence.persistDevice = "/persist";
+    };
+
     sharedHomePkgs = true;
     roles = ["devops" "embedded-dev" "office" "gaming"];
     users.athereo = {};

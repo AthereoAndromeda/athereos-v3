@@ -4,9 +4,6 @@
 {pkgs, ...}: {
   boot.loader.efi.canTouchEfiVariables = true;
 
-  # Use latest kernel.
-  boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-bore-lto-x86_64-v3;
-
   # Configure network connections interactively with nmcli or nmtui.
   networking.networkmanager.enable = true;
 

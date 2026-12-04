@@ -9,6 +9,11 @@
 in {
   den.hosts.x86_64-linux.${hostname} = {
     roles = ["devops" "embedded-dev" "office" "gaming"];
+    settings.kernel = {
+      type = "cachyos";
+      variant = "bore-lto-x86_64-v3";
+    };
+
     users.athereo = {};
   };
 
