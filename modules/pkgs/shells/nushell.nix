@@ -1,27 +1,29 @@
-{lib, ...}: {
+{
+  den,
+  lib,
+  ...
+}: {
   den.aspects.pkgs.shells.nushell = {
-    user = {pkgs, ...}: {
+    includes = [den.aspects.pkgs.shells];
+
+    provides.to-users.user = {pkgs, ...}: {
       shell = pkgs.nushell;
     };
 
-    nixos = {
-      pkgs,
-      # user,
-      ...
-    }: {
+    provides.to-hosts.nixos = {pkgs, ...}: {
       environment.systemPackages = [pkgs.nushell];
       environment.shells = [pkgs.nushell];
       environment.pathsToLink = ["/share/nushell"];
-      # users.users.${user.name}.shell = pkgs.nushell;
     };
 
-    homeManager = {
+    provides.to-users.homeManager = {
       host,
       config,
       pkgs,
       ...
     }: {
       home.shell.enableNushellIntegration = true;
+      home.shellAliases."nushell" = "nu";
 
       programs.nushell =
         {

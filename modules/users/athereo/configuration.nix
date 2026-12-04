@@ -21,7 +21,7 @@
         pkgs.zen-browser
         pkgs.chromium
         pkgs.localsend
-        pkgs.shells
+        pkgs.shells.nushell
         pkgs.socials
         pkgs.media-tools
         pkgs.productivity-tools
