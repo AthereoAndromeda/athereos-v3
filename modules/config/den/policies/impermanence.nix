@@ -10,7 +10,7 @@
       description = "Location of persistent device";
     };
 
-    nixos = {
+    provides.to-hosts.nixos = {
       host,
       persist,
       ...
@@ -45,7 +45,7 @@
       };
     };
 
-    homeManager = {
+    provides.to-users.homeManager = {
       host,
       persist,
       config,

@@ -7,6 +7,7 @@
 }: {
   den.hosts.x86_64-linux.athereo-nixos-ideapad = {
     sharedHomePkgs = true;
+    roles = ["devops" "embedded-dev" "office" "gaming"];
     users.athereo = {};
   };
 

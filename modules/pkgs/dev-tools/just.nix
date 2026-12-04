@@ -6,7 +6,7 @@
       environment.systemPackages = [pkgs.just pkgs.just-lsp];
     };
 
-    homeManager = {
+    provides.to-users.homeManager = {
       home.shellAliases."j" = "just";
     };
   };

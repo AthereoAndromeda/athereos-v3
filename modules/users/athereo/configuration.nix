@@ -1,25 +1,12 @@
 {
   den,
   hardware,
-  dev-tools,
-  gaming,
   ...
 }: {
   den.aspects.athereo = {
     includes =
       [
         hardware.printing
-        dev-tools.direnv
-        dev-tools.zellij
-        dev-tools.jujutsu
-        dev-tools.lua
-        dev-tools.python
-        dev-tools.julia
-        dev-tools.devenv
-        dev-tools.embedded
-        gaming.prism
-        gaming.steam
-        gaming.lutris
       ]
       ++ (with den.batteries; [
         define-user
@@ -27,23 +14,17 @@
       ])
       ++ (with den.aspects; [
         vcs-athereo
-        office
         xremap
         xdg-utils
         virtualisation
         de.niri
-        udev.probe-rs
         pkgs.waydroid
         pkgs.zen-browser
         pkgs.chromium
         pkgs.localsend
-        pkgs.just
-        pkgs.yazi
         pkgs.shells
         pkgs.socials
-        pkgs.zoxide
         pkgs.media-tools
-        pkgs.starship
         pkgs.productivity-tools
         pkgs.hyfetch
         pkgs.motrix

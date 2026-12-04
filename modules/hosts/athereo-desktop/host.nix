@@ -8,6 +8,7 @@
   hostname = "athereo-desktop";
 in {
   den.hosts.x86_64-linux.${hostname} = {
+    roles = ["devops" "embedded-dev" "office" "gaming"];
     users.athereo = {};
   };
 

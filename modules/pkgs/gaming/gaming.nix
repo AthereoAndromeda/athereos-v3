@@ -1,5 +1,17 @@
-{inputs, ...}: {
+{
+  inputs,
+  gaming,
+  ...
+}: {
   imports = [(inputs.den.namespace "gaming" false)];
+
+  den.aspects.gaming = {
+    includes = [
+      gaming.base
+      gaming.lutris
+      gaming.steam
+    ];
+  };
 
   gaming.base = {
     user.extraGroups = ["gamemode"];

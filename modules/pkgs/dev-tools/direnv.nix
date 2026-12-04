@@ -1,6 +1,6 @@
 {...}: {
   dev-tools.direnv = {
-    homeManager = {
+    provides.to-users.homeManager = {
       programs.direnv = {
         enable = true;
         nix-direnv.enable = true;

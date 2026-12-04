@@ -6,7 +6,7 @@
       environment.systemPackages = [pkgs.devenv];
     };
 
-    homeManager = {
+    provides.to-users.homeManager = {
       programs.devenv.enable = true;
       programs.devenv.enableNushellIntegration = true;
     };
