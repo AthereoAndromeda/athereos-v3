@@ -55,5 +55,7 @@
 
     homeManager = import ./_homeManager.nix;
     provides.to-hosts.nixos = import ./_nixos.nix;
+
+    provides.nixos-server.includes = [den.aspects.vcs-athereo];
   };
 }
