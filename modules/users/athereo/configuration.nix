@@ -16,7 +16,6 @@
         vcs-athereo
         xremap
         xdg-utils
-        virtualisation
         de.niri
         pkgs.waydroid
         pkgs.zen-browser

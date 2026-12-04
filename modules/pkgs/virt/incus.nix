@@ -1,12 +1,12 @@
 {...}: {
-  den.aspects.virtualisation = {
-    provides.to-hosts.nixos = {user, ...}: {
+  den.aspects.virtualisation.incus = {
+    provides.to-hosts.nixos = {
       virtualisation.incus = {
         enable = true;
         ui.enable = true;
       };
 
-      users.users.${user.name}.extraGroups = ["incus-admin"];
+      user.extraGroups = ["incus-admin"];
     };
   };
 }
