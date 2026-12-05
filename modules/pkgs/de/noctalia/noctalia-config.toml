@@ -65,7 +65,7 @@ order = [ "Topbar" ]
         accordion_direction = "end"
         border = "error"
         enabled = true
-        fill = "surface_variant"
+        fill = "surface_container"
         id = "g4"
         members = [ "nightlight", "caffeine" ]
         opacity = 1.0
@@ -369,8 +369,10 @@ widget_order = [
     "lockscreen-login-box@eDP-1",
     "lockscreen-widget-0000000000000001",
     "lockscreen-widget-0000000000000002",
-    "lockscreen-widget-0000000000000003",
-    "lockscreen-widget-0000000000000004"
+    "lockscreen-widget-0000000000000004",
+    "lockscreen-widget-0000000000000005",
+    "lockscreen-widget-0000000000000006",
+    "lockscreen-widget-0000000000000007"
 ]
 
     [lockscreen_widgets.grid]
@@ -380,9 +382,9 @@ widget_order = [
 
     [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
     box_height = 196.0
-    box_width = 720.0
+    box_width = 810.0
     cx = 960.0
-    cy = 1066.0
+    cy = 1078.0
     output = "eDP-1"
     placement_height = 1200.0
     placement_width = 1920.0
@@ -390,12 +392,15 @@ widget_order = [
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
-        center_password_text = false
+        center_password_text = true
+        input_opacity = 1.0
         layout = "regular"
         show_caps_lock = true
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
+        show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
         show_weather = true
@@ -412,7 +417,7 @@ widget_order = [
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@winit".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
         center_password_text = false
@@ -423,6 +428,8 @@ widget_order = [
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
+        show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
         show_weather = true
@@ -430,8 +437,8 @@ widget_order = [
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000001]
     box_height = 160.0
     box_width = 304.0
-    cx = 944.0
-    cy = 216.0
+    cx = 960.0
+    cy = 136.0
     output = "eDP-1"
     placement_height = 1200.0
     placement_width = 1920.0
@@ -440,15 +447,18 @@ widget_order = [
 
         [lockscreen_widgets.widget.lockscreen-widget-0000000000000001.settings]
         background_color = "on_tertiary"
+        background_opacity = 0.0
+        background_padding = 3
         background_radius = 25
         clock_style = "digital"
-        font_family = "0xProto Nerd Font Mono"
+        color = "secondary"
+        font_family = "VictorMono NF"
 
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000002]
-    box_height = 0.0
-    box_width = 0.0
-    cx = 148.0
-    cy = 103.0
+    box_height = 128.0
+    box_width = 208.0
+    cx = 152.0
+    cy = 91.25
     output = "eDP-1"
     placement_height = 1200.0
     placement_width = 1920.0
@@ -474,21 +484,73 @@ widget_order = [
         layout = "horizontal"
 
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000004]
-    box_height = 0.0
-    box_width = 0.0
-    cx = 1756.0
-    cy = 74.0
+    box_height = 128.0
+    box_width = 192.0
+    cx = 1759.5
+    cy = 91.25
     output = "eDP-1"
     placement_height = 1200.0
     placement_width = 1920.0
     rotation = 0.0
     type = "weather"
 
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000005]
+    box_height = 96.0
+    box_width = 208.0
+    cx = 152.0
+    cy = 216.0
+    output = "eDP-1"
+    placement_height = 1200.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "yocraft/battery-widget:widget"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000005.settings]
+        background_opacity = 0.6
+        color = "secondary"
+        label_content = "percent"
+        layout = "horizontal"
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000006]
+    box_height = 64.0
+    box_width = 144.0
+    cx = 120.0
+    cy = 312.0
+    output = "eDP-1"
+    placement_height = 1200.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "yocraft/battery-widget:widget"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000006.settings]
+        background_opacity = 0.6
+        color = "secondary"
+        label_content = "time"
+        layout = "horizontal"
+        show_glyph = true
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000007]
+    box_height = 448.0
+    box_width = 256.0
+    cx = 960.0
+    cy = 568.0
+    output = "eDP-1"
+    placement_height = 1200.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "media_player"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000007.settings]
+        album_art_background = true
+        audio_visualizer = true
+        hide_when_no_media = true
+        layout = "vertical"
+
 [nightlight]
 enabled = true
 
 [notification]
-background_opacity = 0.6
+background_opacity = 0.59999999999999998
 
 [plugins]
 auto_update = "all"
@@ -498,7 +560,8 @@ enabled = [
     "icefish/phone-connect",
     "aristides/udiskie",
     "lux/ideapad-conservation-mode",
-    "noctalia/bongocat"
+    "noctalia/bongocat",
+    "yocraft/battery-widget"
 ]
 
 [shell]
@@ -516,6 +579,41 @@ telemetry_enabled = false
     open_near_click_wallpaper = true
     session_placement = "centered"
     transparency_mode = "glass"
+
+    [[shell.session.actions]]
+    action = "lock"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "1"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "lock_and_suspend"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "2"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "logout"
+    countdown_seconds = 5.0
+    enabled = true
+    shortcut = "3"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "reboot"
+    countdown_seconds = 5.0
+    enabled = true
+    shortcut = "4"
+    variant = "secondary"
+
+    [[shell.session.actions]]
+    action = "shutdown"
+    countdown_seconds = 5.0
+    enabled = true
+    shortcut = "5"
+    variant = "destructive"
 
 [theme]
 community_palette = "Lilac AMOLED"
