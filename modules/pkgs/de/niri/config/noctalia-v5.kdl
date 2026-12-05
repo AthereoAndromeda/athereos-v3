@@ -1,6 +1,6 @@
 // Floating Noctalia settings window.
 window-rule {
-  match app-id="dev.noctalia.Noctalia.Settings"
+  match app-id="dev.noctalia.Noctalia"
   open-floating true
   default-column-width { fixed 1080; }
   default-window-height { fixed 920; }
@@ -19,28 +19,28 @@ layer-rule {
   block-out-from "screen-capture"
 }
 
-// // Place the regular wallpaper on the backdrop.
-// layer-rule {
-//   match namespace="^noctalia-wallpaper"
-//   place-within-backdrop true
-// }
-
-// // Set transparent workspace background color so the backdrop is visible at all times.
-// layout {
-//   background-color "transparent"
-// }
-
-// // Optionally, disable workspace shadows in the overview.
-// overview {
-//   workspace-shadow {
-//     off
-//   }
-// }
+debug {
+  // Allows notification actions and window activation from Noctalia.
+  honor-xdg-activation-with-invalid-serial
+}
 
 // Bindings
 binds {
-  Mod+Space hotkey-overlay-title="Open Launcher" { spawn-sh "noctalia msg panel-toggle launcher"; }
-  Mod+V hotkey-overlay-title="Open Clipboard Viewer" { spawn-sh "noctalia msg panel-toggle clipboard"; }
-  Mod+P hotkey-overlay-title="Open Session Manager" { spawn-sh "noctalia msg panel-toggle session"; }
+  Mod+Space hotkey-overlay-title="Open Launcher" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
+  Mod+V hotkey-overlay-title="Open Clipboard Viewer" { spawn "noctalia" "msg" "panel-toggle" "clipboard"; }
+  Mod+P hotkey-overlay-title="Open Session Manager" { spawn "noctalia" "msg" "panel-toggle" "session"; }
   Mod+Ctrl+P hotkey-overlay-title="Open Notifications" { spawn "noctalia" "msg" "panel-toggle" "control-center" "notifications"; }
+
+  // Screenshot
+  Print { spawn "noctalia" "msg" "screenshot-region"; }
+  Ctrl+Print { spawn "noctalia" "msg" "screenshot-fullscreen"; }
+  Alt+Print { spawn "noctalia" "msg" "screenshot-window"; }
+  
+  Mod+Print { spawn "noctalia" "msg" "screenshot-region" "--annotate"; }
+  Mod+Ctrl+Print { spawn "noctalia" "msg" "screenshot-fullscreen" "--annotate"; }
+  Mod+Alt+Print { spawn "noctalia" "msg" "screenshot-window" "--annotate"; }
+  
+  Shift+Print { spawn "noctalia" "msg" "screenshot-region" "--copy-to-clipboard" "--no-save-to-file"; }
+  Shift+Ctrl+Print { spawn "noctalia" "msg" "screenshot-fullscreen" "--copy-to-clipboard" "--no-save-to-file"; }
+  Shift+Alt+Print { spawn "noctalia" "msg" "screenshot-window" "--copy-to-clipboard" "--no-save-to-file"; }
 }
