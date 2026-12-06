@@ -8,5 +8,9 @@
       pkgs.kew
       pkgs.obs-studio
     ];
+
+    homeManager = {pkgs, ...}: {
+      home.packages = [pkgs.ffmpeg];
+    };
   };
 }
