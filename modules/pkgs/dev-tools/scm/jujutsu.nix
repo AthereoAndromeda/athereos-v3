@@ -34,7 +34,7 @@
 
           git = {
             # Default new repos to use SHA-256
-            object-hash = "sha256";
+            # object-hash = "sha256";
           };
         };
       };
