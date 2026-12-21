@@ -1,5 +1,8 @@
 {...}: {
   den.aspects.disk.nixos = {pkgs, ...}: {
-    environment.systemPackages = [pkgs.smartmontools];
+    environment.systemPackages = with pkgs; [
+      smartmontools
+      gnome-disk-utility
+    ];
   };
 }
