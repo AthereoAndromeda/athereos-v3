@@ -16,7 +16,11 @@ in {
     ];
 
     nixos = {pkgs, ...}: {
-      environment.systemPackages = [pkgs.gnome-font-viewer];
+      environment.systemPackages = [
+        pkgs.gnome-font-viewer
+        pkgs.gnome-characters
+      ];
+
       fonts.packages = [
         pkgs.dejavu_fonts
         pkgs.noto-fonts-color-emoji
