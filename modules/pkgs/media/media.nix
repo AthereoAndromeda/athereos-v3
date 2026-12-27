@@ -7,6 +7,7 @@
       pkgs.amberol
       pkgs.kew
       pkgs.obs-studio
+      pkgs.spotube
     ];
 
     homeManager = {pkgs, ...}: {
