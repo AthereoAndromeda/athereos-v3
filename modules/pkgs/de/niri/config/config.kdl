@@ -22,7 +22,7 @@ include optional=true "cursor.kdl"
 include optional=true "env.kdl"
 
 include "window-rules.kdl"
-include "binds.kdl"
+include "bindings/binds.kdl"
 include "workspaces.kdl"
 
 blur {
