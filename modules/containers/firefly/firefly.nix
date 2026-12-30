@@ -13,7 +13,9 @@
         mode = "0444";
       };
 
-      networking.firewall.allowedTCPPorts = [8080 8443];
+      # Container to host
+      # TODO: Tie firewalls to specific ve- interface of container
+      networking.firewall.allowedTCPPorts = [8080 8443 8078];
 
       containers.firefly = rec {
         autoStart = true;
@@ -23,28 +25,22 @@
         localAddress = "192.168.100.11";
         hostAddress6 = "fc00::1";
         localAddress6 = "fc00::2";
+
+        # Forwards host to container traffic
         forwardPorts = [
           {
-            containerPort = 80;
             hostPort = 8080;
+            containerPort = 80;
             protocol = "tcp";
           }
           {
-            containerPort = 443;
             hostPort = 8443;
+            containerPort = 443;
             protocol = "tcp";
           }
         ];
 
         config = {lib, ...}: {
-          # users.groups.firefly = {};
-          # users.users.firefly = {
-          #   isSystemUser = true;
-          #   group = "firefly";
-          #   home = "/var/lib/firefly";
-          #   createHome = true;
-          # };
-
           services.firefly-iii = {
             enable = true;
             enableNginx = true;
