@@ -7,7 +7,6 @@
   den.aspects.de.niri = {
     includes =
       [
-        den.aspects.noctalia-v5
         den.aspects.desktop-utils
         den.aspects.cursors.lyra-q
       ]
@@ -18,9 +17,10 @@
 
     nixpkgs-overlays = _: [inputs.niri.overlays.niri];
 
-    provides.to-hosts.nixos = {pkgs, ...}: {
+    nixos = {pkgs, ...}: {
       imports = [inputs.niri.nixosModules.niri];
-      environment.systemPackages = [pkgs.rofi pkgs.nirius pkgs.xwayland-satellite-unstable];
+      environment.systemPackages = [pkgs.nirius pkgs.xwayland-satellite-unstable];
+
       environment.sessionVariables = {
         NIXOS_OZONE_WL = "1";
         ELECTRON_OZONE_PLATFORM_HINT = "wayland";
@@ -32,13 +32,11 @@
       };
     };
 
-    provides.to-users.homeManager = {
+    homeManager = {
       pkgs,
       config,
       ...
     }: {
-      services.cliphist.enable = true;
-
       programs.niri = {
         package = pkgs.niri-unstable;
 

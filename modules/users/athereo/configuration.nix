@@ -16,7 +16,6 @@
         vcs-athereo
         xremap
         xdg-utils
-        de.niri
         pkgs.waydroid
         pkgs.zen-browser
         pkgs.chromium
@@ -35,11 +34,6 @@
         security.cert
         scripts.find-desktop
       ]);
-
-    excludes = [
-      # Uses Noctalia's polkit
-      den.aspects.security.polkit
-    ];
 
     # Provided by den.batteries.os-user
     user = {

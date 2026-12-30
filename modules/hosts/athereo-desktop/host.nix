@@ -37,6 +37,9 @@ in {
     provides.to-users = {
       includes =
         (with den.aspects; [
+          de.niri
+          de.noctalia
+
           impermanence
           # containers.firefly
           # containers.freshrss
