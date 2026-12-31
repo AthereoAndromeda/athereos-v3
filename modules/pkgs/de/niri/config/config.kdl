@@ -387,8 +387,8 @@ animations {
     }
 }
 
-debug {
-    // Allows notification actions and window activation from Noctalia.
-    honor-xdg-activation-with-invalid-serial
+switch-events {
+    tablet-mode-on  { spawn "notify-send" "tablet on"; }
+    tablet-mode-off { spawn "notify-send" "tablet off"; }
 }
 
